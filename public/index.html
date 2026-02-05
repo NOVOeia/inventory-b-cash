@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INVENTORY B CASH - Sistema de Gestión de Propiedades</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link href="../assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Container -->
+    <div id="loginContainer" class="min-vh-100 d-flex align-items-center justify-content-center bg-gradient">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card shadow-lg border-0">
+                        <div class="card-header bg-gradient-primary text-white text-center py-4">
+                            <div class="mb-3">
+                                <img src="../assets/images/logo.png" alt="INVENTORY Buy CASH2day" class="logo-login">
+                            </div>
+                            <h3 class="mb-2">INVENTORY B CASH</h3>
+                            <p class="mb-0 opacity-75">Sistema de Gestión de Propiedades de Inversión</p>
+                        </div>
+                        <div class="card-body p-4">
+                            <form id="loginForm">
+                                <div class="mb-3">
+                                    <label class="form-label">
+                                        <i class="fas fa-user me-2"></i>Usuario
+                                    </label>
+                                    <input type="text" class="form-control form-control-lg" id="username" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">
+                                        <i class="fas fa-lock me-2"></i>Contraseña
+                                    </label>
+                                    <input type="password" class="form-control form-control-lg" id="password" required>
+                                </div>
+                                <div class="mb-4">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="isAdmin">
+                                        <label class="form-check-label" for="isAdmin">
+                                            <i class="fas fa-user-shield me-2"></i>Soy Administrador
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="alert alert-danger d-none" id="loginError"></div>
+                                <button type="submit" class="btn btn-primary btn-lg w-100 mb-3">
+                                    <i class="fas fa-sign-in-alt me-2"></i>Ingresar
+                                </button>
+                            </form>
+                            <div class="text-center">
+                                <a href="#" onclick="showRegistrationForm()" class="text-decoration-none">
+                                    <i class="fas fa-user-plus me-2"></i>¿No tienes una cuenta? Regístrate
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div class="modal fade" id="registrationModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-user-plus me-2"></i>Registro de Nuevo Inversionista
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="registrationForm">
+                        <div class="row g-3">
+                            <!-- Información Personal -->
+                            <div class="col-12">
+                                <h5 class="text-primary mb-3">
+                                    <i class="fas fa-user me-2"></i>Información Personal
+                                </h5>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Nombre Completo *</label>
+                                <input type="text" class="form-control" id="regFullName" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Email *</label>
+                                <input type="email" class="form-control" id="regEmail" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Teléfono *</label>
+                                <input type="tel" class="form-control" id="regPhone" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Dirección</label>
+                                <input type="text" class="form-control" id="regAddress">
+                            </div>
+
+                            <!-- Información de Cuenta -->
+                            <div class="col-12 mt-4">
+                                <h5 class="text-primary mb-3">
+                                    <i class="fas fa-lock me-2"></i>Información de Cuenta
+                                </h5>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Nombre de Usuario *</label>
+                                <input type="text" class="form-control" id="regUsername" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Contraseña *</label>
+                                <input type="password" class="form-control" id="regPassword" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Confirmar Contraseña *</label>
+                                <input type="password" class="form-control" id="regConfirmPassword" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Ciudad *</label>
+                                <input type="text" class="form-control" id="regCity" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Condado *</label>
+                                <input type="text" class="form-control" id="regCounty" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Tipo de Inversionista</label>
+                                <select class="form-select" id="regInvestorType">
+                                    <option value="">Seleccionar</option>
+                                    <option value="beginner">Principiante</option>
+                                    <option value="intermediate">Intermedio</option>
+                                    <option value="advanced">Avanzado</option>
+                                    <option value="institutional">Institucional</option>
+                                </select>
+                            </div>
+
+                            <!-- Experiencia y Preferencias -->
+                            <div class="col-12 mt-4">
+                                <h5 class="text-primary mb-3">
+                                    <i class="fas fa-chart-line me-2"></i>Experiencia y Preferencias
+                                </h5>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Años de Experiencia</label>
+                                <select class="form-select" id="regExperience">
+                                    <option value="">Seleccionar</option>
+                                    <option value="none">Sin experiencia</option>
+                                    <option value="1-3">1-3 años</option>
+                                    <option value="3-5">3-5 años</option>
+                                    <option value="5-10">5-10 años</option>
+                                    <option value="10+">Más de 10 años</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Rango de Inversión</label>
+                                <select class="form-select" id="regInvestmentRange">
+                                    <option value="">Seleccionar</option>
+                                    <option value="0-50k">$0 - $50,000</option>
+                                    <option value="50k-100k">$50,000 - $100,000</option>
+                                    <option value="100k-250k">$100,000 - $250,000</option>
+                                    <option value="250k-500k">$250,000 - $500,000</option>
+                                    <option value="500k+">$500,000+</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Tipos de Propiedad de Interés</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="single-family" id="regInterestSF">
+                                    <label class="form-check-label" for="regInterestSF">Casa Unifamiliar</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="multi-family" id="regInterestMF">
+                                    <label class="form-check-label" for="regInterestMF">Multifamiliar</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="condo" id="regInterestCondo">
+                                    <label class="form-check-label" for="regInterestCondo">Condominio</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Estrategia de Inversión</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="fix-flip" id="regStrategyFlip">
+                                    <label class="form-check-label" for="regStrategyFlip">Fix & Flip</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="buy-hold" id="regStrategyHold">
+                                    <label class="form-check-label" for="regStrategyHold">Buy & Hold</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="wholesale" id="regStrategyWholesale">
+                                    <label class="form-check-label" for="regStrategyWholesale">Wholesale</label>
+                                </div>
+                            </div>
+
+                            <!-- Información Adicional -->
+                            <div class="col-12 mt-4">
+                                <h5 class="text-primary mb-3">
+                                    <i class="fas fa-info-circle me-2"></i>Información Adicional
+                                </h5>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Licencia de Bienes Raíces</label>
+                                <select class="form-select" id="regLicense">
+                                    <option value="">Seleccionar</option>
+                                    <option value="none">No tengo licencia</option>
+                                    <option value="active">Licencia activa</option>
+                                    <option value="inactive">Licencia inactiva</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Comentarios Adicionales</label>
+                                <textarea class="form-control" id="regComments" rows="3" placeholder="Cuéntanos sobre tus objetivos de inversión..."></textarea>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="regTerms" required>
+                                    <label class="form-check-label" for="regTerms">
+                                        Acepto los <a href="#" onclick="showTerms()">términos y condiciones</a> y la política de privacidad *
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" onclick="submitRegistration()">
+                        <i class="fas fa-user-plus me-2"></i>Registrarse
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Success Modal -->
+    <div class="modal fade" id="registrationSuccessModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-check-circle me-2"></i>Registro Exitoso
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <i class="fas fa-user-check fa-4x text-success mb-3"></i>
+                    <h5>¡Registro Completado!</h5>
+                    <p>Tu cuenta ha sido creada exitosamente y está pendiente de aprobación.</p>
+                    <p class="text-muted">Recibirás un email cuando tu cuenta sea aprobada.</p>
+                    <p><strong>Por favor, espera la aprobación antes de intentar ingresar.</strong></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Entendido</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Property Registration Success Modal -->
+    <div class="modal fade" id="propertySuccessModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-check-circle"></i> Propiedad Registrada Exitosamente
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <i class="fas fa-home fa-3x text-success mb-3"></i>
+                    <h5>¡Gracias por tu registro!</h5>
+                    <p>Tu propiedad ha sido enviada exitosamente y está pendiente de aprobación por nuestro equipo administrativo.</p>
+                    <p class="text-muted">Recibirás una notificación cuando tu propiedad sea aprobada y publicada.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" onclick="closePropertySuccessModal()">
+                        <i class="fas fa-th-list"></i> Ver Propiedades
+                    </button>
+                    <button type="button" class="btn btn-outline-primary" onclick="addNewProperty()">
+                        <i class="fas fa-plus"></i> Agregar Otra Propiedad
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="d-none">
+        <!-- Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#" id="navBrand">
+                    <img src="../assets/images/logo.png" alt="Logo" width="30" height="30" class="d-inline-block align-text-top me-2">
+                    <span class="brand-text">INVENTORY</span>
+                </a>
+                
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" id="propertiesLink">
+                                <i class="fas fa-home me-2"></i>Propiedades
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" id="myListLink">
+                                <i class="fas fa-heart me-2"></i>Mi Lista de iCasas
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" id="submitPropertyLink">
+                                <i class="fas fa-plus me-2"></i>Ingresar Propiedad
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" id="adminLink">
+                                <i class="fas fa-cog me-2"></i>Administrador
+                            </a>
+                        </li>
+                    </ul>
+                    
+                    <div class="navbar-nav ms-auto">
+                        <span class="navbar-text me-3" id="userDisplay">
+                            <i class="fas fa-user me-2"></i>
+                        </span>
+                        <button class="btn btn-outline-light btn-sm" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt me-2"></i>Cerrar Sesión
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Search Bar -->
+        <div class="bg-light py-3 border-bottom">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-2">
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-search"></i></span>
+                            <input type="text" class="form-control" id="searchZipcode" placeholder="Código Postal">
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <input type="text" class="form-control" id="searchCity" placeholder="Ciudad">
+                    </div>
+                    <div class="col-md-2">
+                        <input type="text" class="form-control" id="searchCounty" placeholder="Condado">
+                    </div>
+                    <div class="col-md-2">
+                        <input type="number" class="form-control" id="searchMinPrice" placeholder="Precio Mínimo">
+                    </div>
+                    <div class="col-md-2">
+                        <input type="number" class="form-control" id="searchMaxPrice" placeholder="Precio Máximo">
+                    </div>
+                    <div class="col-md-2">
+                        <select class="form-select" id="searchPropertyType">
+                            <option value="">Todos los tipos</option>
+                            <option value="single-family">Casa Unifamiliar</option>
+                            <option value="multi-family">Multifamiliar</option>
+                            <option value="condo">Condominio</option>
+                            <option value="townhouse">Townhouse</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row mt-2">
+                    <div class="col-12 text-end">
+                        <button class="btn btn-primary" id="searchBtn">
+                            <i class="fas fa-search me-2"></i>Buscar Propiedades
+                        </button>
+                        <button class="btn btn-outline-secondary ms-2" id="clearSearchBtn">
+                            <i class="fas fa-times me-2"></i>Limpiar Filtros
+                        </button>
+                    </div>
+                            <i class="fas fa-home me-2"></i>0 propiedades
+                        </h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Sections -->
+        <div class="container mt-4">
+            <!-- Properties Section -->
+            <div id="propertiesSection" class="content-section">
+                <!-- Available Properties -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h2 class="mb-3">
+                            <i class="fas fa-home me-2 text-primary"></i>
+                            Propiedades Disponibles para Inversión
+                        </h2>
+                    </div>
+                </div>
+                
+                <div class="row mb-5" id="availablePropertiesList">
+                    <!-- Available properties will be loaded here -->
+                </div>
+                
+                <!-- Sold Properties -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h2 class="mb-3">
+                            <i class="fas fa-handshake me-2 text-success"></i>
+                            Propiedades Vendidas
+                        </h2>
+                    </div>
+                </div>
+                
+                <div class="row" id="soldPropertiesList">
+                    <!-- Sold properties will be loaded here -->
+                </div>
+                
+                <!-- Email Selected Properties Button -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <div class="card border-gradient shadow-gold">
+                            <div class="card-body">
+                                <div class="row align-items-center">
+                                    <div class="col-md-8">
+                                        <h5 class="mb-0">
+                                            <i class="fas fa-envelope me-2 text-gradient-gold"></i>
+                                            Enviar Propiedades Seleccionadas
+                                        </h5>
+                                        <p class="text-muted mb-0">Selecciona las propiedades disponibles y envía la información por email</p>
+                                    </div>
+                                    <div class="col-md-4 text-end">
+                                        <button class="btn btn-primary btn-lg" id="emailSelectedBtn" disabled>
+                                            <i class="fas fa-paper-plane me-2"></i>
+                                            Enviar Email (<span id="selectedCount">0</span>)
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My List Section -->
+            <div id="myListSection" class="content-section d-none">
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h2 class="mb-3">
+                            <i class="fas fa-heart me-2 text-gradient-gold"></i>
+                            Mi Lista de iCasas
+                        </h2>
+                        <p class="text-muted">Propiedades que te gustaron y en las que has mostrado interés</p>
+                    </div>
+                </div>
+                
+                <div class="row" id="myPropertiesList">
+                    <!-- User's selected/interested properties will be loaded here -->
+                </div>
+                
+                <div class="row mt-4" id="myListEmpty" style="display: none;">
+                    <div class="col-12 text-center">
+                        <div class="card border-0 bg-transparent">
+                            <div class="card-body py-5">
+                                <i class="fas fa-heart fa-4x text-neutral-300 mb-3"></i>
+                                <h4 class="text-neutral-500">Aún no tienes propiedades en tu lista</h4>
+                                <p class="text-neutral-400">Explora las propiedades disponibles y agrega las que te interesen a tu lista personal.</p>
+                                <button class="btn btn-primary" onclick="showSection('properties')">
+                                    <i class="fas fa-search me-2"></i>Explorar Propiedades
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Property Section -->
+            <div id="submitPropertySection" class="content-section d-none">
+                <div class="row justify-content-center">
+                    <div class="col-md-12">
+                        <div class="card shadow-lg">
+                            <div class="card-header bg-gradient-primary text-white">
+                                <h3 class="mb-0">
+                                    <i class="fas fa-plus-circle me-2"></i>
+                                    Ingresar Nueva Propiedad
+                                </h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="btn-group w-100 mb-4" role="group">
+                                    <input type="radio" class="btn-check" name="submissionType" id="structuredForm" value="structured" checked>
+                                    <label class="btn btn-outline-primary" for="structuredForm" onclick="showStructuredForm()">
+                                        <i class="fas fa-list"></i> Formulario Estructurado
+                                    </label>
+                                    
+                                    <input type="radio" class="btn-check" name="submissionType" id="freeTextForm" value="freetext">
+                                    <label class="btn btn-outline-primary" for="freeTextForm" onclick="showFreeTextForm()">
+                                        <i class="fas fa-edit"></i> Texto Libre
+                                    </label>
+                                </div>
+
+                                <!-- Structured Form -->
+                                <div id="structuredFormContent" class="submission-form">
+                                    <form id="propertySubmissionForm">
+                                        <!-- Información Básica -->
+                                        <div class="row g-3 mb-4">
+                                            <div class="col-12">
+                                                <h5 class="text-primary mb-3">
+                                                    <i class="fas fa-info-circle me-2"></i>Información Básica
+                                                </h5>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">
+                                                    <i class="fas fa-map-marker-alt me-2"></i>Dirección *
+                                                </label>
+                                                <input type="text" class="form-control" id="propertyAddress" required>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">
+                                                    <i class="fas fa-home me-2"></i>Tipo de Propiedad *
+                                                </label>
+                                                <select class="form-select" id="propertyType" required>
+                                                    <option value="">Seleccionar</option>
+                                                    <option value="single-family">Casa Unifamiliar</option>
+                                                    <option value="multi-family">Multifamiliar</option>
+                                                    <option value="condo">Condominio</option>
+                                                    <option value="townhouse">Townhouse</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label class="form-label">
+                                                    <i class="fas fa-bed me-2"></i>Habitaciones *
+                                                </label>
+                                                <input type="number" class="form-control" id="propertyBedrooms" min="0" required>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label class="form-label">
+                                                    <i class="fas fa-bath me-2"></i>Baños *
+                                                </label>
+                                                <input type="number" class="form-control" id="propertyBathrooms" min="0" step="0.5" required>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label class="form-label">
+                                                    <i class="fas fa-car me-2"></i>Garajes
+                                                </label>
+                                                <input type="number" class="form-control" id="propertyGarages" min="0">
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label class="form-label">
+                                                    <i class="fas fa-calendar me-2"></i>Año Construcción
+                                                </label>
+                                                <input type="number" class="form-control" id="propertyYearBuilt" min="1900" max="2024">
+                                            </div>
+                                        </div>
+
+                                        <!-- Características y Dimensiones -->
+                                        <div class="row g-3 mb-4">
+                                            <div class="col-12">
+                                                <h5 class="text-primary mb-3">
+                                                    <i class="fas fa-ruler-combined me-2"></i>Características y Dimensiones
+                                                </h5>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label">
+                                                    <i class="fas fa-expand me-2"></i>Área Total (sqft) *
+                                                </label>
+                                                <input type="number" class="form-control" id="propertyArea" required>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label">
+                                                    <i class="fas fa-th-large me-2"></i>Área Terreno (sqft)
+                                                </label>
+                                                <input type="number" class="form-control" id="propertyLotSize">
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label">
+                                                    <i class="fas fa-building me-2"></i>Pisos
+                                                </label>
+                                                <input type="number" class="form-control" id="propertyFloors" min="1">
+                                            </div>
+                                        </div>
+
+                                        <!-- Información Financiera -->
+                                        <div class="row g-3 mb-4">
+                                            <div class="col-12">
+                                                <h5 class="text-primary mb-3">
+                                                    <i class="fas fa-dollar-sign me-2"></i>Información Financiera
+                                                </h5>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label class="form-label">
+                                                    <i class="fas fa-tag me-2"></i>Precio Venta *
+                                                </label>
+                                                <input type="number" class="form-control" id="propertyPrice" required>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label class="form-label">
+                                                    <i class="fas fa-tools me-2"></i>Costo Reparaciones
+                                                </label>
+                                                <input type="number" class="form-control" id="propertyRepairs">
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label class="form-label">
+                                                    <i class="fas fa-chart-line me-2"></i>ARV *
+                                                </label>
+                                                <input type="number" class="form-control" id="propertyARV" required>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label class="form-label">
+                                                    <i class="fas fa-money-bill-wave me-2"></i>Renta Potencial
+                                                </label>
+                                                <input type="number" class="form-control" id="propertyRent">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">
+                                                    <i class="fas fa-chart-pie me-2"></i>Tipo de Inversión
+                                                </label>
+                                                <select class="form-select" id="investmentType">
+                                                    <option value="">Seleccionar</option>
+                                                    <option value="fix-flip">Fix & Flip</option>
+                                                    <option value="buy-hold">Buy & Hold</option>
+                                                    <option value="wholesale">Wholesale</option>
+                                                    <option value="brrrr">BRRRR</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">
+                                                    <i class="fas fa-percentage me-2"></i>ROI Estimado
+                                                </label>
+                                                <input type="number" class="form-control" id="propertyROI" step="0.1" placeholder="%">
+                                            </div>
+                                        </div>
+
+                                        <!-- Información Adicional -->
+                                        <div class="row g-3 mb-4">
+                                            <div class="col-12">
+                                                <h5 class="text-primary mb-3">
+                                                    <i class="fas fa-info-circle me-2"></i>Información Adicional
+                                                </h5>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label">
+                                                    <i class="fas fa-align-left me-2"></i>Descripción
+                                                </label>
+                                                <textarea class="form-control" id="propertyDescription" rows="4"></textarea>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label">
+                                                    <i class="fas fa-balance-scale me-2"></i>Comparables
+                                                </label>
+                                                <textarea class="form-control" id="propertyComparables" rows="3"></textarea>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">
+                                                    <i class="fas fa-images me-2"></i>Enlace a Fotos
+                                                </label>
+                                                <input type="url" class="form-control" id="propertyPhotosLink" placeholder="https://drive.google.com/...">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">
+                                                    <i class="fas fa-file-alt me-2"></i>Enlace a Documentos
+                                                </label>
+                                                <input type="url" class="form-control" id="propertyDocumentsLink" placeholder="https://drive.google.com/...">
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                                            <button type="reset" class="btn btn-outline-secondary">
+                                                <i class="fas fa-undo me-2"></i>Limpiar
+                                            </button>
+                                            <button type="submit" class="btn btn-primary">
+                                                <i class="fas fa-paper-plane me-2"></i>Enviar Propiedad
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+
+                                <!-- Free Text Form -->
+                                <div id="freeTextFormContent" class="d-none">
+                                    <form id="freeTextSubmissionForm">
+                                        <div class="mb-3">
+                                            <label class="form-label">
+                                                <i class="fas fa-edit me-2"></i>Información de la Propiedad
+                                            </label>
+                                            <textarea class="form-control" id="freeTextProperty" rows="8" 
+                                                placeholder='Ejemplo:
+Dirección: 123 Main St, Miami, FL 33101
+Tipo: Casa Unifamiliar
+Habitaciones: 3
+Baños: 2
+Garajes: 2
+Área: 1,500 sqft
+Precio: $250,000
+Reparaciones: $50,000
+ARV: $350,000
+Renta: $2,500/mes
+Comparables: Propiedades similares en el área vendidas por $340-360k'></textarea>
+                                        </div>
+                                        
+                                        <!-- Image Upload Section -->
+                                        <div class="mb-3">
+                                            <label class="form-label">
+                                                <i class="fas fa-images me-2"></i>Imágenes de la Propiedad
+                                            </label>
+                                            <div class="border-2 border-dashed border-neutral-300 rounded-lg p-4 text-center hover:border-gold-500 transition-colors" id="freeTextImageDropZone">
+                                                <input type="file" id="freeTextImageInput" multiple accept="image/*" class="d-none">
+                                                <i class="fas fa-cloud-upload-alt fa-3x text-neutral-400 mb-3"></i>
+                                                <p class="text-neutral-600 mb-2">Arrastra las imágenes aquí o haz clic para seleccionar</p>
+                                                <button type="button" class="btn btn-outline-primary btn-sm" onclick="document.getElementById('freeTextImageInput').click()">
+                                                    <i class="fas fa-folder-open me-2"></i>Seleccionar Archivos
+                                                </button>
+                                            </div>
+                                            <div id="freeTextImagePreview" class="row mt-3">
+                                                <!-- Image previews will be shown here -->
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                            <button type="reset" class="btn btn-outline-secondary">
+                                                <i class="fas fa-undo me-2"></i>Limpiar
+                                            </button>
+                                            <button type="submit" class="btn btn-primary">
+                                                <i class="fas fa-paper-plane me-2"></i>Enviar Propiedad
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Section -->
+            <div id="adminSection" class="content-section d-none">
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h2 class="mb-3">
+                            <i class="fas fa-cog me-2 text-primary"></i>
+                            Panel Administrador
+                        </h2>
+                    </div>
+                </div>
+                
+                <!-- Users Management -->
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0">
+                            <i class="fas fa-users me-2"></i>
+                            Usuarios Registrados
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <div id="usersList">
+                            <!-- Users will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pending Properties -->
+                <div class="card mb-4">
+                    <div class="card-header bg-warning text-dark">
+                        <h4 class="mb-0">
+                            <i class="fas fa-clock me-2"></i>
+                            Propiedades Pendientes de Aprobación
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <div id="pendingPropertiesList">
+                            <!-- Pending properties will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Approved Properties -->
+                <div class="card mb-4">
+                    <div class="card-header bg-info text-white">
+                        <h4 class="mb-0">
+                            <i class="fas fa-home me-2"></i>
+                            Propiedades Aprobadas
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <div id="adminPropertiesList">
+                            <!-- Approved properties will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leads Management -->
+                <div class="card">
+                    <div class="card-header bg-success text-white">
+                        <h4 class="mb-0">
+                            <i class="fas fa-envelope me-2"></i>
+                            Leads de Interés
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <div id="leadsList">
+                            <!-- Leads will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Property Detail Modal -->
+    <div class="modal fade" id="propertyModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-home me-2"></i>
+                        Detalles de la Propiedad
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="propertyModalBody">
+                    <!-- Property details will be loaded here -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-warning" id="downloadPropertyBtn">
+                        <i class="fas fa-download me-2"></i>Descargar Ficha Técnica
+                    </button>
+                    <button type="button" class="btn btn-primary" id="interestBtn">Enviar Interés</button>
+                </div>
+                
+                <!-- Interest Form (Hidden by default) -->
+                <div class="interest-form d-none" id="interestForm">
+                    <div class="border-top pt-3">
+                        <h6 class="mb-3">
+                            <i class="fas fa-user me-2"></i>Confirmar tus Datos
+                        </h6>
+                        <form id="interestSubmissionForm">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="form-label">Nombre Completo</label>
+                                    <input type="text" class="form-control" id="interestName" readonly>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="interestEmail" readonly>
+                                </div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Teléfono</label>
+                                    <input type="tel" class="form-control" id="interestPhone" readonly>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Mensaje (Opcional)</label>
+                                    <textarea class="form-control" id="interestMessage" rows="2" 
+                                        placeholder="Agrega algún comentario o pregunta..."></textarea>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between mt-3">
+                                <button type="button" class="btn btn-secondary" id="cancelInterestBtn">
+                                    <i class="fas fa-times me-2"></i>Cancelar
+                                </button>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-paper-plane me-2"></i>Enviar Interés
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/app.js"></script>
+</body>
+</html>

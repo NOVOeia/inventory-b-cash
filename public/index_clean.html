@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INVENTORY B CASH - Sistema de Gestión de Propiedades</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Container -->
+    <div id="loginContainer" class="min-vh-100 d-flex align-items-center justify-content-center bg-light">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card shadow-lg">
+                        <div class="card-header bg-primary text-white text-center">
+                            <h3><i class="fas fa-home"></i> INVENTORY B CASH</h3>
+                            <p class="mb-0">Sistema de Gestión de Propiedades</p>
+                        </div>
+                        <div class="card-body">
+                            <form id="loginForm">
+                                <div class="mb-3">
+                                    <label class="form-label">Usuario</label>
+                                    <input type="text" class="form-control" id="username" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Contraseña</label>
+                                    <input type="password" class="form-control" id="password" required>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="isAdmin">
+                                        <label class="form-check-label" for="isAdmin">
+                                            Administrador
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="alert alert-danger d-none" id="loginError"></div>
+                                <button type="submit" class="btn btn-primary w-100">Ingresar</button>
+                            </form>
+                            <div class="text-center mt-3">
+                                <a href="#" onclick="showRegistrationForm()">¿No tienes una cuenta? Regístrate</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="d-none">
+        <!-- Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">
+                    <i class="fas fa-home"></i> INVENTORY B CASH
+                </a>
+                <div class="navbar-nav ms-auto">
+                    <span class="navbar-text me-3" id="userDisplay"></span>
+                    <button class="btn btn-outline-light btn-sm" id="logoutBtn">Cerrar Sesión</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
+            <div class="container">
+                <div class="navbar-nav">
+                    <a class="nav-link" href="#" id="propertiesLink">
+                        <i class="fas fa-home"></i> Propiedades
+                    </a>
+                    <a class="nav-link" href="#" id="submitPropertyLink">
+                        <i class="fas fa-plus"></i> Ingresar Propiedad
+                    </a>
+                    <a class="nav-link" href="#" id="adminLink">
+                        <i class="fas fa-cog"></i> Administrador
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Content Sections -->
+        <div class="container mt-4">
+            <!-- Properties Section -->
+            <div id="propertiesSection" class="content-section">
+                <div class="row mb-4">
+                    <div class="col-md-8">
+                        <h2>Propiedades Disponibles</h2>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="searchZipcode" placeholder="Código Postal">
+                            <button class="btn btn-outline-primary" id="searchBtn">Buscar</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <input type="number" class="form-control" id="searchMinPrice" placeholder="Precio Mínimo">
+                    </div>
+                    <div class="col-md-3">
+                        <input type="number" class="form-control" id="searchMaxPrice" placeholder="Precio Máximo">
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" id="searchPropertyType">
+                            <option value="">Todos los tipos</option>
+                            <option value="single-family">Casa Unifamiliar</option>
+                            <option value="multi-family">Multifamiliar</option>
+                            <option value="condo">Condominio</option>
+                            <option value="townhouse">Townhouse</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <h5 id="propertyCount">0 propiedades</h5>
+                    </div>
+                </div>
+
+                <div class="row" id="propertiesList">
+                    <!-- Properties will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Submit Property Section -->
+            <div id="submitPropertySection" class="content-section d-none">
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Ingresar Nueva Propiedad</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="btn-group w-100 mb-4" role="group">
+                                    <input type="radio" class="btn-check" name="submissionType" id="structuredForm" value="structured" checked>
+                                    <label class="btn btn-outline-primary" for="structuredForm" onclick="showStructuredForm()">
+                                        <i class="fas fa-list"></i> Formulario Estructurado
+                                    </label>
+                                    
+                                    <input type="radio" class="btn-check" name="submissionType" id="freeTextForm" value="freetext">
+                                    <label class="btn btn-outline-primary" for="freeTextForm" onclick="showFreeTextForm()">
+                                        <i class="fas fa-edit"></i> Texto Libre
+                                    </label>
+                                </div>
+
+                                <!-- Structured Form -->
+                                <div id="structuredFormContent" class="submission-form">
+                                    <form id="propertySubmissionForm">
+                                        <div class="row g-3">
+                                            <div class="col-md-6">
+                                                <label class="form-label">Dirección</label>
+                                                <input type="text" class="form-control" id="propertyAddress" required>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">Tipo de Propiedad</label>
+                                                <select class="form-select" id="propertyType" required>
+                                                    <option value="">Seleccionar</option>
+                                                    <option value="single-family">Casa Unifamiliar</option>
+                                                    <option value="multi-family">Multifamiliar</option>
+                                                    <option value="condo">Condominio</option>
+                                                    <option value="townhouse">Townhouse</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label">Área Habitable (sqft)</label>
+                                                <input type="number" class="form-control" id="propertyArea">
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label">Precio de Venta</label>
+                                                <input type="number" class="form-control" id="propertyPrice" required>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label">Costo Reparaciones</label>
+                                                <input type="number" class="form-control" id="propertyRepairs">
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label">ARV (After Repair Value)</label>
+                                                <input type="number" class="form-control" id="propertyARV">
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label">Renta Potencial</label>
+                                                <input type="number" class="form-control" id="propertyRent">
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label">Tipo de Inversión</label>
+                                                <select class="form-select" id="investmentType">
+                                                    <option value="">Seleccionar</option>
+                                                    <option value="fix-flip">Fix & Flip</option>
+                                                    <option value="buy-hold">Buy & Hold</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label">Descripción</label>
+                                                <textarea class="form-control" id="propertyDescription" rows="4"></textarea>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label">Comparables</label>
+                                                <textarea class="form-control" id="propertyComparables" rows="3"></textarea>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label">Enlace a Fotos/Documentos</label>
+                                                <input type="url" class="form-control" id="propertyPhotosLink" placeholder="https://drive.google.com/...">
+                                            </div>
+                                        </div>
+                                        
+                                        <button type="submit" class="btn btn-primary">Enviar Propiedad</button>
+                                    </form>
+                                </div>
+
+                                <!-- Free Text Form -->
+                                <div id="freeTextFormContent" class="d-none">
+                                    <form id="freeTextSubmissionForm">
+                                        <div class="mb-3">
+                                            <label class="form-label">Información de la Propiedad</label>
+                                            <textarea class="form-control" id="freeTextProperty" rows="8" 
+                                                placeholder='Ejemplo:
+Dirección: 123 Main St, Miami, FL 33101
+Tipo: Casa Unifamiliar
+Área: 1,500 sqft
+Precio: $250,000
+Reparaciones: $50,000
+ARV: $350,000
+Renta: $2,500/mes
+Comparables: Propiedades similares en el área vendidas por $340-360k'></textarea>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary">Enviar Propiedad</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Section -->
+            <div id="adminSection" class="content-section d-none">
+                <h2>Panel Administrador</h2>
+                
+                <!-- Users Management -->
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h4>Usuarios Registrados</h4>
+                    </div>
+                    <div class="card-body">
+                        <div id="usersList">
+                            <!-- Users will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pending Properties -->
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h4>Propiedades Pendientes de Aprobación</h4>
+                    </div>
+                    <div class="card-body">
+                        <div id="pendingPropertiesList">
+                            <!-- Pending properties will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leads Management -->
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h4>Leads de Interés</h4>
+                    </div>
+                    <div class="card-body">
+                        <div id="leadsList">
+                            <!-- Leads will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Property Detail Modal -->
+    <div class="modal fade" id="propertyModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Detalles de la Propiedad</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="propertyModalBody">
+                    <!-- Property details will be loaded here -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-primary" id="interestBtn">Enviar Interés</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/app.js"></script>
+</body>
+</html>

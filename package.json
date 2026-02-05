@@ -1,0 +1,33 @@
+{
+  "name": "inventory-buycash2day",
+  "version": "1.0.0",
+  "description": "Inventory by Buy Cash 2Day - Aplicación web privada de inventario inmobiliario",
+  "main": "public/index.html",
+  "scripts": {
+    "start": "serve public",
+    "dev": "serve public -l 3000",
+    "build": "echo 'Build process not needed for static site'",
+    "serve": "serve public -p 8080"
+  },
+  "keywords": [
+    "real-estate",
+    "inventory",
+    "investment",
+    "properties",
+    "fix-and-flip",
+    "buy-and-hold"
+  ],
+  "author": "Buy Cash 2Day",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.2.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/buycash2day/inventory.git"
+  },
+  "homepage": "https://buycash2day.com/inventory"
+}
